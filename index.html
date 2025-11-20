@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BIOpm Nutrición Vegetal – INTEGRAL PRO</title>
+  <meta name="description" content="INTEGRAL PRO – Aplicaciones por ciclo fenológico para todos los cultivos agrícolas de Argentina." />
+  <style>
+    :root{
+      --bg:#0d0f10; --panel:#14171a; --accent:#1db954; --muted:#9aa; --text:#f1f1f1;
+      --card-border: rgba(29,185,84,0.18);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+    .skip-link{position:absolute;left:-999px}
+    .skip-link:focus{left:16px;top:16px;padding:8px 12px;background:#111;border-radius:6px}
+    .site-header{background:#111417;padding:28px 0;border-bottom:3px solid var(--accent)}
+    .site-header h1{margin:0;font-size:1.4rem;color:var(--accent)}
+    .site-header p{margin:8px 0 0;color:var(--muted)}
+    .site-nav{position:sticky;top:0;background:rgba(15,17,19,0.95);border-bottom:1px solid rgba(29,185,84,0.12);padding:10px 0;z-index:40}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between}
+    .controls{display:flex;gap:10px;align-items:center}
+    .controls input, .controls select{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text);padding:8px;border-radius:8px}
+    .section{padding:28px 0}
+    h2{color:var(--accent);margin:0 0 10px;font-size:1.1rem}
+    p{color:#dcdcdc}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:12px}
+    .card{background:var(--panel);padding:16px;border-radius:12px;border:1px solid var(--card-border);box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    .card h3{margin:0 0 8px;color:var(--accent);font-size:1rem}
+    .momento{margin:8px 0;padding:8px;border-left:4px solid var(--accent);background:rgba(29,185,84,0.08);border-radius:6px;color:#e9f9ee;font-size:0.95rem}
+    .site-footer{padding:22px 0;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted);text-align:center;margin-top:28px}
+    @media (max-width:720px){
+      .controls{flex-direction:column;align-items:stretch}
+      .site-header h1{font-size:1.1rem}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1>INTEGRAL PRO – Programa Nacional de Bioestimulación</h1>
+      <p>Aplicaciones por ciclo fenológico para todos los cultivos agrícolas de Argentina</p>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Navegación principal">
+    <div class="wrap nav-inner">
+      <div class="brand">BIOpm</div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Buscar cultivo..." aria-label="Buscar cultivos" />
+        <select id="category" aria-label="Filtrar por categoría">
+          <option value="Todas">Todas las categorías</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="intro" class="section">
+      <h2>INTEGRAL PRO – Dosis Generales</h2>
+      <p><strong>Dosis inicial:</strong> 1.500 cc/ha (inicio del ciclo según cultivo). <strong>Dosis posteriores:</strong> 750–1.250 cc/ha según necesidad, estado del cultivo y análisis de suelo.</p>
+    </section>
+
+    <section id="cultivos" class="section">
+      <h2>Cultivos y recomendaciones</h2>
+      <div id="grid" class="grid" role="list" aria-live="polite"></div>
+    </section>
+
+    <section id="materia" class="section">
+      <h2>BIOpm Materia Orgánica – Inoculación de Semillas</h2>
+      <p>Aplicación tipo según necesidad del cultivo, análisis de suelo y recomendación técnica del profesional.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>BIOpm Nutrición Vegetal – Programa Nacional de Bioestimulación · © BIOpm</p>
+    </div>
+  </footer>
+
+  <script>
+    // datos embebidos (toda la lista que proporcionaste)
+    const cultivos = [
+{"id":"soja","name":"Soja","category":"Cereales y oleaginosas","stages":[{"stage":"Aplicación inicial / Pre-siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Emergencia","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"},{"stage":"Floración / Fructificación","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"maiz","name":"Maíz","category":"Cereales y oleaginosas","stages":[{"stage":"Aplicación inicial / Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / V2–V6","dose":"750–1.250 cc/ha"},{"stage":"Desarrollo vegetativo","dose":"750–1.250 cc/ha"},{"stage":"Floración / Grano","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"trigo","name":"Trigo","category":"Cereales y oleaginosas","stages":[{"stage":"Siembra / Inicio","dose":"1.500 cc/ha"},{"stage":"Macollaje / Crecimiento","dose":"750–1.250 cc/ha"},{"stage":"Encabezado / Floración","dose":"750–1.250 cc/ha"},{"stage":"Maduración / Estrés","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"girasol","name":"Girasol","category":"Cereales y oleaginosas","stages":[{"stage":"Pre-siembra / Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"},{"stage":"Floración / Fructificación","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"cebada","name":"Cebada (cervecera y forrajera)","category":"Cereales y oleaginosas","stages":[{"stage":"Inicio / Siembra","dose":"1.500 cc/ha"},{"stage":"Macollaje","dose":"750–1.250 cc/ha"},{"stage":"Encabezado","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"sorgo","name":"Sorgo","category":"Cereales y oleaginosas","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Vég","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Grano","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"arroz","name":"Arroz","category":"Cereales y oleaginosas","stages":[{"stage":"Aplicación al suelo","dose":"1.500 cc/ha"},{"stage":"T/macollaje","dose":"750–1.250 cc/ha"},{"stage":"Embuchamiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"avena","name":"Avena","category":"Cereales y oleaginosas","stages":[{"stage":"Siembra / Inicio","dose":"1.500 cc/ha"},{"stage":"Desarrollo vegetativo","dose":"750–1.250 cc/ha"},{"stage":"Floración / Maduración","dose":"750–1.250 cc/ha"},{"stage":"Estrés / Recuperación","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"alpiste","name":"Alpiste","category":"Cereales y oleaginosas","stages":[{"stage":"Siembra / Preparación","dose":"1.500 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"},{"stage":"Formación de semilla","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"centeno","name":"Centeno","category":"Cereales y oleaginosas","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Macollaje / Vegetativo","dose":"750–1.250 cc/ha"},{"stage":"Encabezado / Floración","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"mijo","name":"Mijo","category":"Cereales y oleaginosas","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Desarrollo vegetativo","dose":"750–1.250 cc/ha"},{"stage":"Floración / Grano","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"poroto","name":"Poroto","category":"Legumbres","stages":[{"stage":"Pre-siembra / Siembra","dose":"1.500 cc/ha"},{"stage":"Emergencia / Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Fructificación","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"garbanzo","name":"Garbanzo","category":"Legumbres","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Floración","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"lenteja","name":"Lenteja","category":"Legumbres","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Emergencia / Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Fructificación","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"arveja","name":"Arveja","category":"Legumbres","stages":[{"stage":"Siembra / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Formación de vainas","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"cana","name":"Caña de azúcar","category":"Cultivos industriales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Brotes","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"yerba","name":"Yerba mate","category":"Cultivos industriales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"algodon","name":"Algodón","category":"Cultivos industriales","stages":[{"stage":"Siembra / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Primeros estadios","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento vegetativo / Formación de cápsulas","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"tabaco","name":"Tabaco","category":"Cultivos industriales","stages":[{"stage":"Transplante / Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"te","name":"Té","category":"Cultivos industriales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"jojoba","name":"Jojoba","category":"Cultivos industriales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"cartamo","name":"Cártamo","category":"Cultivos industriales","stages":[{"stage":"Siembra / Inicio","dose":"1.500 cc/ha"},{"stage":"Desarrollo vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"colza","name":"Colza","category":"Cultivos industriales","stages":[{"stage":"Siembra / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Crecimiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"lino","name":"Lino","category":"Cultivos industriales","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Emergencia / Vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"tung","name":"Tung","category":"Cultivos industriales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Establecimiento / Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"vid","name":"Vid","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"},{"stage":"Prefloración / Floración / Cuaja","dose":"750–1.250 cc/ha"},{"stage":"Engorde / Maduración","dose":"750–1.250 cc/ha"}],"notes":"Uva de mesa, vino y pasas"},
+{"id":"olivo","name":"Olivo","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento vegetativo / Floración","dose":"750–1.250 cc/ha"}],"notes":"Aceitunas y aceite"},
+{"id":"limon","name":"Limón","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Cuaja","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"naranja","name":"Naranja","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Cuaja","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"mandarina","name":"Mandarina","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Crecimiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"pomelo","name":"Pomelo","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"manzana","name":"Manzana","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Cuaja","dose":"750–1.250 cc/ha"}],"notes":"Pomáceas"},
+{"id":"pera","name":"Pera","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Pomáceas"},
+{"id":"membrillo","name":"Membrillo","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Pomáceas"},
+{"id":"durazno","name":"Durazno","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos de carozo"},
+{"id":"ciruela","name":"Ciruela","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos de carozo"},
+{"id":"cereza","name":"Cereza","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos de carozo"},
+{"id":"damasco","name":"Damasco","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos de carozo"},
+{"id":"banana","name":"Banana","category":"Frutales","stages":[{"stage":"Plantación / Rizoma","dose":"1.500 cc/ha"},{"stage":"Establecimiento / Brotes","dose":"750–1.250 cc/ha"}],"notes":"Frutos tropicales"},
+{"id":"anana","name":"Ananá","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Establecimiento / Desarrollo vegetativo","dose":"750–1.250 cc/ha"}],"notes":"Frutos tropicales"},
+{"id":"palta","name":"Palta","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos tropicales"},
+{"id":"mango","name":"Mango","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos tropicales"},
+{"id":"mamon","name":"Mamón","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos tropicales"},
+{"id":"almendro","name":"Almendro","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos secos"},
+{"id":"nogal","name":"Nogal","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos secos (nueces)"},
+{"id":"pistacho","name":"Pistacho","category":"Frutales","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Frutos secos"},
+{"id":"frutossilvestres","name":"Frutos del bosque (arándanos, frambuesa, frutilla, mora)","category":"Frutales","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Establecimiento","dose":"750–1.250 cc/ha"},{"stage":"Floración / Cuaja / Fructificación","dose":"750–1.250 cc/ha"}],"notes":"Incluye arándanos, frambuesa, frutilla, mora"},
+{"id":"papa","name":"Papa","category":"Hortalizas y verduras","stages":[{"stage":"Plantación / Tubérculo","dose":"1.500 cc/ha"},{"stage":"Emergencia / Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Formación de tubérculo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"batata","name":"Batata","category":"Hortalizas y verduras","stages":[{"stage":"Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Desarrollo vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"cebolla-veg","name":"Cebolla","category":"Hortalizas y verduras","stages":[{"stage":"Trasplante / Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Bulbificación","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"ajo-veg","name":"Ajo","category":"Hortalizas y verduras","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Crecimiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"tomate","name":"Tomate","category":"Hortalizas y verduras","stages":[{"stage":"Transplante / Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Formación vegetativa","dose":"750–1.250 cc/ha"},{"stage":"Floración / Fructificación","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"calabaza","name":"Calabaza","category":"Hortalizas y verduras","stages":[{"stage":"Siembra / Plantación","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":"Incluye zapallo"},
+{"id":"zanahoria","name":"Zanahoria","category":"Hortalizas y verduras","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Desarrollo vegetativo / Engrosamiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"pimiento","name":"Pimiento","category":"Hortalizas y verduras","stages":[{"stage":"Transplante / Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Crecimiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"lechuga","name":"Lechuga","category":"Hortalizas y verduras","stages":[{"stage":"Siembra / Trasplante","dose":"1.500 cc/ha"},{"stage":"Desarrollo vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"espinaca","name":"Espinaca","category":"Hortalizas y verduras","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"acelga","name":"Acelga","category":"Hortalizas y verduras","stages":[{"stage":"Siembra / Trasplante","dose":"1.500 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"brocoli","name":"Brócoli","category":"Hortalizas y verduras","stages":[{"stage":"Transplante / Siembra","dose":"1.500 cc/ha"},{"stage":"Formación de cabezas","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"coliflor","name":"Coliflor","category":"Hortalizas y verduras","stages":[{"stage":"Transplante / Siembra","dose":"1.500 cc/ha"},{"stage":"Formación de brotes","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"berenjena","name":"Berenjena","category":"Hortalizas y verduras","stages":[{"stage":"Transplante / Siembra","dose":"1.500 cc/ha"},{"stage":"Enraizamiento / Vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"pepino","name":"Pepino","category":"Hortalizas y verduras","stages":[{"stage":"Siembra / Transplante","dose":"1.500 cc/ha"},{"stage":"Crecimiento vegetal / Floración","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"esparrago","name":"Espárrago","category":"Hortalizas y verduras","stages":[{"stage":"Plantación / Inicio","dose":"1.500 cc/ha"},{"stage":"Establecimiento / Enraizamiento","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"apio","name":"Apio","category":"Hortalizas y verduras","stages":[{"stage":"Transplante / Siembra","dose":"1.500 cc/ha"},{"stage":"Formación de tallos","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"remolacha","name":"Remolacha","category":"Hortalizas y verduras","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Engrosamiento de raíz","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"alfalfa","name":"Alfalfa","category":"Cultivos forrajeros y otros","stages":[{"stage":"Aplicación inicial","dose":"1.500 cc/ha"},{"stage":"Enraizamiento","dose":"750–1.250 cc/ha"},{"stage":"Crecimiento vegetativo","dose":"750–1.250 cc/ha"}],"notes":""},
+{"id":"verdeos-inv","name":"Verdeos de invierno","category":"Cultivos forrajeros y otros","stages":[{"stage":"Siembra","dose":"1.500 cc/ha"},{"stage":"Desarrollo vegetativo","dose":"750–1.250 cc/ha"}],"notes":"Incluye avena, centeno"},
+{"id":"verdeos-ver","name":"Verdeos de verano","category":"Cultivos forrajeros y otros","stages":[{"stage":"Siembra / Inicio","dose":"1.500 cc/ha"},{"stage":"Desarrollo vegetativo","dose":"750–1.250 cc/ha"}],"notes":""}
+    ];
+
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const categorySelect = document.getElementById('category');
+
+    // populate categories
+    (function populateCategories(){
+      const cats = Array.from(new Set(cultivos.map(c => c.category))).sort();
+      cats.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+    })();
+
+    function render(items) {
+      grid.innerHTML = '';
+      if (items.length === 0) {
+        const p = document.createElement('p');
+        p.textContent = 'No se encontraron cultivos.';
+        grid.appendChild(p);
+        return;
+      }
+      items.forEach(c => {
+        const article = document.createElement('article');
+        article.className = 'card';
+        article.setAttribute('role','listitem');
+        const h3 = document.createElement('h3');
+        h3.textContent = c.name;
+        article.appendChild(h3);
+
+        c.stages.forEach(s => {
+          const div = document.createElement('div');
+          div.className = 'momento';
+          div.innerHTML = '<strong>' + s.stage + ':</strong> ' + s.dose;
+          article.appendChild(div);
+        });
+
+        if (c.notes) {
+          const n = document.createElement('div');
+          n.className = 'momento';
+          n.innerHTML = '<strong>Notas:</strong> ' + c.notes;
+          article.appendChild(n);
+        }
+
+        grid.appendChild(article);
+      });
+    }
+
+    function filterAndRender() {
+      const q = search.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+      const filtered = cultivos.filter(c => {
+        const matchCat = cat === 'Todas' || c.category === cat;
+        const matchQ = !q || c.name.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      render(filtered);
+    }
+
+    // debounce helper
+    function debounce(fn, wait) {
+      let t;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn(...args), wait);
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      render(cultivos);
+      search.addEventListener('input', debounce(filterAndRender, 150));
+      categorySelect.addEventListener('change', filterAndRender);
+    });
+  </script>
+</body>
+</html>
